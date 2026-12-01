@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+  <title>Hear Me - مترجم لغة الإشارة المغربية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #000a3f;
+      --primary-soft: #edf1ff;
+      --secondary: #0061a3;
+      --secondary-bright: #4da8ff;
+      --surface: #f7f9fb;
+      --surface-low: #f2f4f6;
+      --surface-high: #eceef0;
+      --surface-card: #ffffff;
+      --text: #191c1e;
+      --muted: #676a78;
+      --line: #dde1e5;
+      --error: #ba1a1a;
+      --shadow: 0 8px 24px rgba(0, 10, 63, 0.055);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { background: #dfe5eb; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: "Cairo", sans-serif;
+      color: var(--text);
+      background: var(--surface);
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .app {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--surface);
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 78px;
+      background: rgba(247, 249, 251, 0.94);
+      border-bottom: 1px solid rgba(221, 225, 229, 0.72);
+      backdrop-filter: blur(18px);
+    }
+    .status-row {
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .status-icons { display: flex; gap: 3px; align-items: center; }
+    .status-icons .material-symbols-outlined { font-size: 15px; }
+    .nav-head {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 5px 16px rgba(0, 10, 63, 0.16);
+    }
+    .brand-mark .material-symbols-outlined { font-size: 24px; }
+    .brand-copy { display: flex; flex-direction: column; line-height: 1.05; }
+    .brand-name { color: var(--primary); font-size: 17px; font-weight: 800; }
+    .brand-page { color: var(--secondary); margin-top: 5px; font-size: 11px; }
+    .head-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-button {
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+    }
+    .icon-button:hover { background: var(--surface-high); color: var(--primary); }
+    .avatar-mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+    }
+
+    main {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 110px;
+    }
+    main[hidden] { display: none !important; }
+    .page-title { margin: 0 0 16px; font-size: 28px; line-height: 1.25; color: var(--primary); }
+    .settings-section { margin-top: 18px; }
+    .section-label {
+      display: block;
+      margin: 0 8px 8px;
+      color: var(--secondary);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .card {
+      border: 1px solid rgba(221, 225, 229, 0.64);
+      border-radius: 18px;
+      background: var(--surface-card);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .profile-card {
+      position: relative;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .profile-card::before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(77, 168, 255, 0.08);
+      filter: blur(30px);
+      top: -120px;
+      left: -60px;
+    }
+    .profile-main { position: relative; display: flex; align-items: center; gap: 14px; }
+    .profile-photo-wrap { position: relative; flex: 0 0 auto; }
+    .profile-photo { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; }
+    .verified {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: -2px;
+      bottom: 0;
+      border: 3px solid white;
+      border-radius: 50%;
+      background: var(--secondary-bright);
+      color: white;
+      display: grid;
+      place-items: center;
+    }
+    .verified .material-symbols-outlined { font-size: 12px; font-variation-settings: "FILL" 1; }
+    .profile-copy { min-width: 0; flex: 1; }
+    .profile-name-row { display: flex; align-items: center; gap: 7px; }
+    .profile-name { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 20px; }
+    .status-chip {
+      flex: 0 0 auto;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #d1e4ff;
+      color: #00497d;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .email { margin: 3px 0 2px; color: var(--muted); font-size: 13px; direction: ltr; text-align: right; }
+    .level { display: flex; align-items: center; gap: 4px; color: var(--secondary); font-size: 12px; }
+    .level .material-symbols-outlined { font-size: 16px; }
+    .quick-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 8px;
+      border-radius: 12px;
+      background: var(--surface-low);
+    }
+    .stat { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .stat-icon {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 10, 63, 0.07);
+    }
+    .stat-icon .material-symbols-outlined { font-size: 20px; }
+    .stat-copy { display: flex; flex-direction: column; min-width: 0; }
+    .stat-value { font-size: 15px; font-weight: 800; }
+    .stat-label { color: var(--muted); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .row {
+      width: 100%;
+      min-height: 78px;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      text-align: right;
+    }
+    .row-button:hover { background: #f8fafc; }
+    .row + .row, .divider-row + .row, .row + .divider-row { border-top: 1px solid var(--line); }
+    .row-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .row-icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      background: var(--surface-high);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+    }
+    .row-icon.blue { background: #d1e4ff; color: #003b67; }
+    .row-icon.pale { background: var(--primary-soft); }
+    .row-icon .material-symbols-outlined { font-size: 22px; }
+    .row-copy { display: flex; flex-direction: column; min-width: 0; }
+    .row-title { font-size: 15px; line-height: 1.35; font-weight: 800; }
+    .row-description { margin-top: 2px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .row-end { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .chevron { color: #aaaeba; font-size: 20px; }
+    .value-chip {
+      max-width: 150px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: var(--surface-low);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .avatar-section { padding: 12px 16px 16px; }
+    .avatar-head { min-height: 54px; display: flex; align-items: center; justify-content: space-between; }
+    .avatar-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 12px;
+      background: var(--surface-low);
+    }
+    .avatar-preview-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .avatar-preview img { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; }
+    .avatar-name { display: block; font-size: 13px; font-weight: 800; }
+    .avatar-side { display: block; color: var(--secondary); font-size: 10px; }
+    .small-primary {
+      border: 0;
+      border-radius: 8px;
+      background: var(--primary);
+      color: white;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .segmented-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+    }
+    .segment {
+      display: inline-flex;
+      flex-shrink: 0;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-high);
+    }
+    .segment button {
+      min-width: 48px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 8px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .segment button.active { background: white; color: var(--primary); box-shadow: 0 2px 7px rgba(0, 10, 63, 0.10); }
+
+    .switch {
+      position: relative;
+      display: inline-flex;
+      width: 52px;
+      height: 30px;
+      flex: 0 0 auto;
+      align-items: center;
+    }
+    .switch input { position: absolute; opacity: 0; }
+    .switch-track {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      background: #dfe3e6;
+      transition: 180ms ease;
+    }
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      top: 4px;
+      right: 4px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      transition: 180ms ease;
+    }
+    .switch input:checked + .switch-track { background: var(--secondary-bright); }
+    .switch input:checked + .switch-track::after { transform: translateX(-22px); }
+    .switch input:focus-visible + .switch-track { outline: 3px solid rgba(77, 168, 255, 0.28); outline-offset: 2px; }
+
+    .appearance-row { min-height: 86px; }
+    .theme-actions { display: flex; gap: 4px; }
+    .theme-actions button {
+      height: 38px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 8px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .theme-actions button.active { background: white; color: var(--primary); box-shadow: 0 2px 8px rgba(0, 10, 63, 0.10); }
+    .theme-actions .material-symbols-outlined { font-size: 17px; }
+
+    body.dark {
+      --surface: #111827;
+      --surface-low: #1b2535;
+      --surface-high: #253146;
+      --surface-card: #182235;
+      --text: #f4f7fb;
+      --muted: #bac2d1;
+      --line: #303b4d;
+      --primary-soft: #252f4c;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    }
+    body.dark .topbar { background: rgba(17, 24, 39, 0.94); }
+    body.dark .brand-name { color: #fff; }
+    body.dark .segment button.active,
+    body.dark .theme-actions button.active,
+    body.dark .stat-icon { background: #26334a; }
+    body.dark .row-button:hover { background: #1d293b; }
+
+    .danger-row {
+      width: 100%;
+      min-height: 58px;
+      border: 0;
+      border-radius: 14px;
+      background: #fff0ee;
+      color: var(--error);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: var(--shadow);
+    }
+    .footer { padding: 18px 12px 4px; text-align: center; color: var(--muted); }
+    .footer-version { display: flex; justify-content: center; align-items: center; gap: 5px; font-size: 11px; }
+    .footer p { max-width: 360px; margin: 8px auto 0; font-size: 10px; line-height: 1.8; }
+
+    .bottom-nav {
+      position: fixed;
+      z-index: 30;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(74px + env(safe-area-inset-bottom));
+      padding: 7px 8px env(safe-area-inset-bottom);
+      background: rgba(255, 255, 255, 0.94);
+      border-top: 1px solid rgba(221, 225, 229, 0.82);
+      backdrop-filter: blur(18px);
+    }
+    .bottom-nav-inner {
+      max-width: 720px;
+      height: 60px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .nav-item {
+      border: 0;
+      background: transparent;
+      color: #777b88;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .nav-item .nav-icon {
+      width: 42px;
+      height: 34px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+    }
+    .nav-item .material-symbols-outlined { font-size: 24px; }
+    .nav-item.active { color: var(--primary); }
+    .nav-item.active .nav-icon { background: #dfeaff; }
+
+    body.dark .bottom-nav { background: rgba(24, 34, 53, 0.96); border-color: #303b4d; }
+    body.dark .nav-item.active { color: white; }
+    body.dark .nav-item.active .nav-icon { background: #2a3c60; }
+    body.high-contrast { --muted: #2d3038; --line: #8f93a1; }
+    body.high-contrast .row-description,
+    body.high-contrast .stat-label,
+    body.high-contrast .footer { color: #30333b; }
+    body.high-contrast .row-title { font-weight: 800; }
+
+    .toast {
+      position: fixed;
+      z-index: 50;
+      left: 50%;
+      bottom: 92px;
+      transform: translate(-50%, 20px);
+      max-width: calc(100% - 32px);
+      border-radius: 10px;
+      background: var(--primary);
+      color: white;
+      padding: 10px 14px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: 200ms ease;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .modal-backdrop {
+      position: fixed;
+      z-index: 60;
+      inset: 0;
+      background: rgba(0, 10, 63, 0.28);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 22px 22px 0 0;
+      background: var(--surface-card);
+      padding: 20px 16px calc(16px + env(safe-area-inset-bottom));
+      text-align: center;
+      box-shadow: 0 -12px 36px rgba(0, 10, 63, 0.16);
+    }
+    .modal h3 { margin: 0 0 8px; }
+    .modal p { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+    .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .modal-actions button { min-height: 48px; border-radius: 10px; font-weight: 800; }
+    .modal-cancel { border: 1px solid var(--line); background: transparent; color: var(--text); }
+    .modal-confirm { border: 0; background: var(--error); color: white; }
+
+    .translator-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 0 0 14px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--primary-soft);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+    .translator-note .material-symbols-outlined { flex: 0 0 auto; color: var(--secondary); }
+    .translator-card { padding: 14px; margin-bottom: 14px; }
+    .mode-switcher { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 4px; margin-bottom: 12px; border-radius: 12px; background: var(--surface-low); }
+    .mode-button {
+      min-height: 42px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .mode-button.active { background: var(--surface-card); color: var(--primary); box-shadow: 0 2px 7px rgba(0, 10, 63, 0.08); }
+    .camera-stage {
+      position: relative;
+      min-height: 250px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-low);
+      display: grid;
+      place-items: center;
+    }
+    .camera-stage video { width: 100%; height: 100%; min-height: 250px; object-fit: cover; transform: scaleX(-1); }
+    .camera-placeholder { max-width: 290px; padding: 20px; text-align: center; }
+    .camera-placeholder .material-symbols-outlined { color: var(--primary); font-size: 34px; }
+    .camera-placeholder strong { display: block; margin-top: 8px; font-size: 14px; }
+    .camera-placeholder p { margin: 4px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .camera-overlay { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+    .camera-guide { width: 160px; height: 170px; border: 2px solid rgba(255,255,255,.9); border-radius: 18px; }
+    .camera-label { position: absolute; bottom: 10px; padding: 5px 10px; border-radius: 999px; background: rgba(0,0,0,.62); color: white; font-size: 10px; }
+    .camera-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .camera-action, .camera-flip {
+      min-height: 46px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 14px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .camera-action { flex: 1; }
+    .camera-flip { width: 48px; padding: 0; background: var(--primary-soft); color: var(--primary); }
+    .camera-error { margin: 8px 0 0; color: var(--error); font-size: 12px; line-height: 1.6; }
+    .empty-sign-library { min-height: 205px; border: 1px dashed var(--line); border-radius: 14px; display: grid; align-content: center; justify-items: center; padding: 22px; text-align: center; }
+    .empty-sign-library .material-symbols-outlined { color: var(--muted); font-size: 30px; }
+    .empty-sign-library strong { margin-top: 8px; font-size: 14px; }
+    .empty-sign-library p { max-width: 280px; margin: 4px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .translator-section-title { margin: 0; font-size: 15px; }
+    .quick-phrase-note { margin: 5px 0 12px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .quick-phrase-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .quick-phrase-button {
+      min-height: 82px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface-low);
+      color: var(--text);
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 5px;
+      padding: 9px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .quick-phrase-button .material-symbols-outlined { color: var(--secondary); font-size: 24px; }
+    .quick-phrase-button.selected { border-color: var(--secondary); background: var(--primary-soft); }
+    .phrase-output { margin-top: 12px; padding: 11px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-low); }
+    .phrase-output-label { display: block; color: var(--muted); font-size: 11px; }
+    .phrase-output-text { display: block; min-height: 28px; margin-top: 4px; font-size: 18px; font-weight: 800; text-align: center; }
+    .language-label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 800; }
+    .language-select { width: 100%; min-height: 48px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface-low); color: var(--text); padding: 0 12px; font: inherit; }
+    .model-status { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; padding: 10px; border-radius: 11px; background: var(--surface-low); color: var(--muted); font-size: 11px; line-height: 1.7; }
+    .translation-disabled {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      opacity: .48;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    @media (min-width: 760px) {
+      html { background: #edf1f5; }
+      .app { max-width: 720px; border-left: 1px solid #e4e7ea; border-right: 1px solid #e4e7ea; }
+      .topbar { max-width: 720px; margin: 0 auto; }
+      .bottom-nav { max-width: 720px; left: 50%; right: auto; width: 720px; transform: translateX(-50%); border-radius: 18px 18px 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="status-row">
+        <span>09:41</span>
+        <div class="status-icons" aria-hidden="true">
+          <span class="material-symbols-outlined">signal_cellular_alt</span>
+          <span class="material-symbols-outlined">wifi</span>
+          <span class="material-symbols-outlined">battery_full</span>
+        </div>
+      </div>
+      <div class="nav-head">
+        <div class="brand">
+          <div class="brand-mark"><span class="material-symbols-outlined">sign_language</span></div>
+          <div class="brand-copy">
+            <span class="brand-name">Hear Me</span>
+            <span class="brand-page" id="brandPage">ترجمة الإشارة</span>
+          </div>
+        </div>
+        <div class="head-actions">
+          <button class="icon-button" aria-label="الإشعارات" data-toast="لا توجد إشعارات جديدة">
+            <span class="material-symbols-outlined">notifications</span>
+          </button>
+          <img class="avatar-mini" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80" alt="صورة سارة أحمد">
+        </div>
+      </div>
+    </header>
+
+    <main id="translatorPage">
+      <h1 class="page-title">مترجم لغة الإشارة المغربية</h1>
+      <div class="translator-note" role="status">
+        <span class="material-symbols-outlined">info</span>
+        <span>التعرّف والترجمة متوقفان حالياً: لا يتوفر نموذج مدرّب على لغة الإشارة المغربية أو مقاطع قاموس موثّقة. معاينة الكاميرا محلية فقط.</span>
+      </div>
+      <section class="card translator-card">
+        <div class="mode-switcher" role="group" aria-label="طريقة إدخال الإشارة">
+          <button class="mode-button active" type="button" data-sign-mode="camera" aria-pressed="true">
+            <span class="material-symbols-outlined">photo_camera</span>الكاميرا
+          </button>
+          <button class="mode-button" type="button" data-sign-mode="dictionary" aria-pressed="false">
+            <span class="material-symbols-outlined">video_library</span>قاموس الفيديو
+          </button>
+        </div>
+        <div id="cameraInput">
+          <div class="camera-stage">
+            <video id="cameraPreview" autoplay muted playsinline hidden></video>
+            <div class="camera-placeholder" id="cameraPlaceholder">
+              <span class="material-symbols-outlined">pan_tool</span>
+              <strong>معاينة الإشارة</strong>
+              <p>شغّل الكاميرا لوضع اليد داخل الإطار. لا يتم تسجيل الفيديو أو إرساله.</p>
+            </div>
+            <div class="camera-overlay" id="cameraOverlay" hidden aria-hidden="true">
+              <div class="camera-guide"></div>
+              <span class="camera-label">معاينة فقط — لا يوجد نموذج تعرّف</span>
+            </div>
+          </div>
+          <div class="camera-actions">
+            <button class="camera-action" type="button" id="cameraToggle">
+              <span class="material-symbols-outlined">videocam</span><span>تشغيل الكاميرا</span>
+            </button>
+            <button class="camera-flip" type="button" id="cameraFlip" aria-label="تبديل الكاميرا" title="تبديل الكاميرا" hidden>
+              <span class="material-symbols-outlined">flip_camera_android</span>
+            </button>
+          </div>
+          <p class="camera-error" id="cameraError" role="alert" hidden></p>
+        </div>
+        <div id="dictionaryInput" hidden>
+          <div class="empty-sign-library">
+            <span class="material-symbols-outlined">video-library</span>
+            <strong>لا توجد مقاطع إشارة بعد</strong>
+            <p>أضف مقاطع لغة إشارة مغربية موثّقة ومرخّصة لعرض العلامة وحركتها هنا.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card translator-card" aria-labelledby="quickPhrasesTitle">
+        <h2 class="translator-section-title" id="quickPhrasesTitle">رموز تواصل سريعة</h2>
+        <p class="quick-phrase-note">اختر رمزاً لعرض رسالة جاهزة. هذه رموز تواصل وليست إشارات يدوية موثّقة من LSM.</p>
+        <div class="quick-phrase-grid" role="group" aria-label="رسائل سريعة">
+          <button class="quick-phrase-button" type="button" data-phrase-id="hello" data-message-ary="سلام" data-message-en="Hello" data-message-ar="مرحباً" data-message-fr="Bonjour" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">waving_hand</span><span>مرحباً</span>
+          </button>
+          <button class="quick-phrase-button" type="button" data-phrase-id="help" data-message-ary="كنحتاج المساعدة" data-message-en="I need help" data-message-ar="أحتاج إلى مساعدة" data-message-fr="J'ai besoin d'aide" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">help_outline</span><span>أحتاج مساعدة</span>
+          </button>
+          <button class="quick-phrase-button" type="button" data-phrase-id="water" data-message-ary="بغيت الماء" data-message-en="I need water" data-message-ar="أريد ماءً" data-message-fr="Je voudrais de l'eau" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">water_drop</span><span>ماء</span>
+          </button>
+          <button class="quick-phrase-button" type="button" data-phrase-id="bathroom" data-message-ary="فين الحمّام؟" data-message-en="Where is the bathroom?" data-message-ar="أين دورة المياه؟" data-message-fr="Où sont les toilettes ?" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">wc</span><span>الحمام</span>
+          </button>
+          <button class="quick-phrase-button" type="button" data-phrase-id="please" data-message-ary="عافاك" data-message-en="Please" data-message-ar="من فضلك" data-message-fr="S'il vous plaît" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">pan_tool</span><span>من فضلك</span>
+          </button>
+          <button class="quick-phrase-button" type="button" data-phrase-id="thanks" data-message-ary="شكراً" data-message-en="Thank you" data-message-ar="شكراً" data-message-fr="Merci" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">favorite</span><span>شكراً</span>
+          </button>
+          <button class="quick-phrase-button" type="button" data-phrase-id="understand" data-message-ary="ما فهمتش" data-message-en="I don't understand" data-message-ar="لا أفهم" data-message-fr="Je ne comprends pas" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">chat</span><span>ما فهمتش</span>
+          </button>
+          <button class="quick-phrase-button" type="button" data-phrase-id="doctor" data-message-ary="خاصني طبيب" data-message-en="I need a doctor" data-message-ar="أحتاج إلى طبيب" data-message-fr="J'ai besoin d'un médecin" aria-pressed="false">
+            <span class="material-symbols-outlined" aria-hidden="true">local_hospital</span><span>أحتاج طبيباً</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card translator-card">
+        <label class="language-label" for="outputLanguage">لغة النص الناتج</label>
+        <select class="language-select" id="outputLanguage">
+          <option value="ary">الدارجة المغربية</option>
+          <option value="en" selected>English</option>
+          <option value="ar">العربية</option>
+          <option value="fr">Français</option>
+        </select>
+        <div class="phrase-output" aria-live="polite" aria-atomic="true">
+          <span class="phrase-output-label">النص الجاهز</span>
+          <strong class="phrase-output-text" id="phraseOutputText">اختر رمزاً لعرض الرسالة هنا</strong>
+        </div>
+        <div class="model-status" role="status">
+          <span class="material-symbols-outlined">hourglass_empty</span>
+          <span>سيظهر النص بعد إضافة نموذج LSM ومقاطع تدريب موثّقة. لم يتم التعرّف على أي إشارة.</span>
+        </div>
+        <button class="translation-disabled" type="button" disabled>التعرّف والترجمة غير متاحين حالياً</button>
+      </section>
+    </main>
+
+    <main id="settingsPage" hidden>
+      <h1 class="page-title">الإعدادات</h1>
+
+      <section class="profile-card card">
+        <div class="profile-main">
+          <div class="profile-photo-wrap">
+            <img class="profile-photo" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=240&q=85" alt="سارة أحمد">
+            <div class="verified"><span class="material-symbols-outlined">verified</span></div>
+          </div>
+          <div class="profile-copy">
+            <div class="profile-name-row">
+              <h2 class="profile-name">سارة أحمد</h2>
+              <span class="status-chip">مستخدم نشط</span>
+            </div>
+            <p class="email">sarah.ahmed@example.com</p>
+            <div class="level">
+              <span class="material-symbols-outlined">sign_language</span>
+              <span>مستوى التعلّم: متقدم (المستوى ٤)</span>
+            </div>
+          </div>
+        </div>
+        <div class="quick-stats">
+          <div class="stat">
+            <div class="stat-icon"><span class="material-symbols-outlined">translate</span></div>
+            <div class="stat-copy"><span class="stat-value">١,٤٢٠</span><span class="stat-label">إشارة مترجمة</span></div>
+          </div>
+          <div class="stat">
+            <div class="stat-icon" style="color:var(--secondary)"><span class="material-symbols-outlined">timer</span></div>
+            <div class="stat-copy"><span class="stat-value">٢٨ يوماً</span><span class="stat-label">التزام متواصل</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <span class="section-label">الحساب والمعلومات</span>
+        <div class="card">
+          <button class="row row-button" data-toast="سيتم فتح تعديل الملف الشخصي">
+            <div class="row-main">
+              <div class="row-icon pale"><span class="material-symbols-outlined">manage_accounts</span></div>
+              <div class="row-copy"><span class="row-title">تعديل الملف الشخصي</span><span class="row-description">الاسم، الصورة، ورقم التواصل</span></div>
+            </div>
+            <span class="material-symbols-outlined chevron">chevron_left</span>
+          </button>
+          <button class="row row-button" data-toast="سيتم فتح الشهادات والعضوية">
+            <div class="row-main">
+              <div class="row-icon"><span class="material-symbols-outlined">card_membership</span></div>
+              <div class="row-copy"><span class="row-title">شهادات الإنجاز وحالة العضوية</span><span class="row-description">عرض شارات التميز الأكاديمي</span></div>
+            </div>
+            <span class="material-symbols-outlined chevron">chevron_left</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <span class="section-label">اللغات والتفضيلات</span>
+        <div class="card">
+          <button class="row row-button" data-toast="تم تحديد العربية كلغة للواجهة">
+            <div class="row-main">
+              <div class="row-icon blue"><span class="material-symbols-outlined">language</span></div>
+              <div class="row-copy"><span class="row-title">لغة واجهة التطبيق</span><span class="row-description">تغيير لغة العرض العامة</span></div>
+            </div>
+            <div class="row-end"><span class="value-chip">العربية</span><span class="material-symbols-outlined chevron">chevron_left</span></div>
+          </button>
+          <button class="row row-button" data-toast="تم تحديد لغة الإشارة المغربية">
+            <div class="row-main">
+              <div class="row-icon pale"><span class="material-symbols-outlined">sign_language</span></div>
+              <div class="row-copy"><span class="row-title">لغة الإشارة الافتراضية</span><span class="row-description">القاموس المعتمد للترجمة والتوليد</span></div>
+            </div>
+            <div class="row-end"><span class="value-chip">لغة الإشارة المغربية (LSM)</span><span class="material-symbols-outlined chevron">chevron_left</span></div>
+          </button>
+          <button class="row row-button" data-toast="تم تحديد العربية الفصحى كمخرجات افتراضية">
+            <div class="row-main">
+              <div class="row-icon"><span class="material-symbols-outlined">record_voice_over</span></div>
+              <div class="row-copy"><span class="row-title">لغة النطق والنص الافتراضية</span><span class="row-description">مخرجات الصوت وتحويل الإشارات لنص</span></div>
+            </div>
+            <div class="row-end"><span class="value-chip">العربية (الفصحى)</span><span class="material-symbols-outlined chevron">chevron_left</span></div>
+          </button>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <span class="section-label">المجسم الافتراضي</span>
+        <div class="card avatar-section">
+          <div class="avatar-head">
+            <div class="row-main">
+              <div class="row-icon" style="background:#001a72;color:white"><span class="material-symbols-outlined">person_apron</span></div>
+              <div class="row-copy"><span class="row-title">مظهر وتخصيص المجسم</span><span class="row-description">اختيار الشخصية، الملابس، والإضاءة</span></div>
+            </div>
+            <span class="material-symbols-outlined chevron">tune</span>
+          </div>
+          <div class="avatar-preview">
+            <div class="avatar-preview-main">
+              <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=160&q=80" alt="نور، المجسم الافتراضي">
+              <div><span class="avatar-name">نور (المجسم الافتراضي)</span><span class="avatar-side">اليد المسيطرة: اليد اليمنى</span></div>
+            </div>
+            <button class="small-primary" data-toast="تم فتح تخصيص المجسم">تعديل</button>
+          </div>
+          <div class="segmented-row">
+            <div class="row-copy"><span class="row-title">اليد المسيطرة بالإشارة</span><span class="row-description">عكس اتجاه الحركة للمستخدمين من اليسار</span></div>
+            <div class="segment" data-segment>
+              <button class="active" type="button" data-value="اليمنى">اليمنى</button>
+              <button type="button" data-value="اليسرى">اليسرى</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <span class="section-label">الخصوصية وأمان البيانات</span>
+        <div class="card">
+          <div class="row">
+            <div class="row-main">
+              <div class="row-icon"><span class="material-symbols-outlined">shield_person</span></div>
+              <div class="row-copy"><span class="row-title">المعالجة المحلية على الجهاز</span><span class="row-description">تحليل الكاميرا مباشرة دون إرسال الفيديو للخوادم السحابية.</span></div>
+            </div>
+            <label class="switch" aria-label="المعالجة المحلية">
+              <input type="checkbox" checked id="localProcessingToggle">
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="row">
+            <div class="row-main">
+              <div class="row-icon blue"><span class="material-symbols-outlined">folder_special</span></div>
+              <div class="row-copy"><span class="row-title">تخزين المحادثات محلياً</span><span class="row-description">حفظ سجل الترجمات على ذاكرة الهاتف مع تشفير كامل.</span></div>
+            </div>
+            <label class="switch" aria-label="تخزين المحادثات">
+              <input type="checkbox" checked id="localStorageToggle">
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <button class="row row-button" data-toast="سيتم فتح إدارة أذونات الكاميرا والميكروفون">
+            <div class="row-main">
+              <div class="row-icon"><span class="material-symbols-outlined">photo_camera_front</span></div>
+              <div class="row-copy"><span class="row-title">إدارة أذونات الكاميرا والميكروفون</span><span class="row-description">التحكم في صلاحيات النظام في أي وقت</span></div>
+            </div>
+            <span class="material-symbols-outlined chevron">chevron_left</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <span class="section-label">المظهر وسهولة الوصول</span>
+        <div class="card">
+          <div class="row appearance-row">
+            <div class="row-main">
+              <div class="row-icon"><span class="material-symbols-outlined" id="themeIcon">light_mode</span></div>
+              <div class="row-copy"><span class="row-title">مظهر الواجهة</span><span class="row-description">فاتح / داكن للراحة البصرية</span></div>
+            </div>
+            <div class="theme-actions" data-theme>
+              <button class="active" type="button" data-theme-value="light"><span class="material-symbols-outlined">wb_sunny</span>فاتح</button>
+              <button type="button" data-theme-value="dark"><span class="material-symbols-outlined">dark_mode</span>داكن</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-main">
+              <div class="row-icon blue"><span class="material-symbols-outlined">vibration</span></div>
+              <div class="row-copy"><span class="row-title">ردود الفعل اللمسية والاهتزاز</span><span class="row-description">اهتزاز لطيف عند التعرف الناجح على إشارة جديدة.</span></div>
+            </div>
+            <label class="switch" aria-label="ردود الفعل اللمسية">
+              <input type="checkbox" checked id="hapticFeedbackToggle">
+              <span class="switch-track"></span>
+            </label>
+          </div>
+          <div class="row">
+            <div class="row-main">
+              <div class="row-icon"><span class="material-symbols-outlined">contrast</span></div>
+              <div class="row-copy"><span class="row-title">تباين فائق للنصوص الإرشادية</span><span class="row-description">زيادة وضوح الخطوط لسهولة القراءة السريعة.</span></div>
+            </div>
+            <label class="switch" aria-label="تباين النصوص">
+              <input type="checkbox" id="highContrastToggle">
+              <span class="switch-track"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <button class="danger-row" id="logoutButton">
+          <span class="material-symbols-outlined">logout</span>
+          <span>تسجيل الخروج من الحساب</span>
+        </button>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-version"><span class="material-symbols-outlined" style="font-size:16px;color:var(--secondary)">info</span><span>تطبيق Hear Me - الإصدار 1.0.0</span></div>
+        <p>مشروع تخرج مبتكر بكلية العلوم عين الشق (FSAC)<br>مكرّس لتمكين التواصل الحي ودعم مجتمع الصم وضعاف السمع</p>
+      </footer>
+    </main>
+
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+      <div class="bottom-nav-inner">
+        <button class="nav-item active" data-path="translate" aria-current="page"><span class="nav-icon"><span class="material-symbols-outlined">photo_camera</span></span><span>ترجمة</span></button>
+        <button class="nav-item" data-path="learn"><span class="nav-icon"><span class="material-symbols-outlined">school</span></span><span>تعلم</span></button>
+        <button class="nav-item" data-path="avatar"><span class="nav-icon"><span class="material-symbols-outlined">person_apron</span></span><span>المجسم</span></button>
+        <button class="nav-item" data-path="settings"><span class="nav-icon"><span class="material-symbols-outlined">settings</span></span><span>الإعدادات</span></button>
+      </div>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="modal-backdrop" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+    <div class="modal">
+      <h3 id="logoutTitle">تسجيل الخروج؟</h3>
+      <p>سيتم إنهاء جلستك الحالية على هذا الجهاز.</p>
+      <div class="modal-actions">
+        <button class="modal-cancel" id="cancelLogout" type="button">إلغاء</button>
+        <button class="modal-confirm" id="confirmLogout" type="button">تسجيل الخروج</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    document.querySelectorAll("[data-toast]").forEach(element => {
+      element.addEventListener("click", () => showToast(element.dataset.toast));
+    });
+
+    document.querySelectorAll('input[type="checkbox"]').forEach(toggle => {
+      toggle.addEventListener("change", () => {
+        if (toggle.checked && navigator.vibrate) navigator.vibrate(35);
+      });
+    });
+
+    document.getElementById("highContrastToggle").addEventListener("change", event => {
+      document.body.classList.toggle("high-contrast", event.currentTarget.checked);
+      showToast(event.currentTarget.checked ? "تم تفعيل تباين النصوص الفائق" : "تم إيقاف تباين النصوص الفائق");
+    });
+
+    document.querySelectorAll("[data-segment]").forEach(group => {
+      group.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => {
+          group.querySelectorAll("button").forEach(item => item.classList.remove("active"));
+          button.classList.add("active");
+          showToast("تم اختيار اليد " + button.dataset.value);
+        });
+      });
+    });
+
+    document.querySelectorAll("[data-theme]").forEach(group => {
+      group.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => {
+          group.querySelectorAll("button").forEach(item => item.classList.remove("active"));
+          button.classList.add("active");
+          const dark = button.dataset.themeValue === "dark";
+          document.body.classList.toggle("dark", dark);
+          document.getElementById("themeIcon").textContent = dark ? "dark_mode" : "light_mode";
+          showToast(dark ? "تم تفعيل المظهر الداكن" : "تم تفعيل المظهر الفاتح");
+        });
+      });
+    });
+
+    const translatorPage = document.getElementById("translatorPage");
+    const settingsPage = document.getElementById("settingsPage");
+    const brandPage = document.getElementById("brandPage");
+    const cameraPreview = document.getElementById("cameraPreview");
+    const cameraPlaceholder = document.getElementById("cameraPlaceholder");
+    const cameraOverlay = document.getElementById("cameraOverlay");
+    const cameraError = document.getElementById("cameraError");
+    const cameraToggle = document.getElementById("cameraToggle");
+    const cameraFlip = document.getElementById("cameraFlip");
+    const outputLanguage = document.getElementById("outputLanguage");
+    const phraseOutputText = document.getElementById("phraseOutputText");
+    let selectedQuickPhrase = null;
+    let cameraStream = null;
+    let cameraFacingMode = "user";
+
+    function renderQuickPhrase() {
+      if (!selectedQuickPhrase) {
+        phraseOutputText.textContent = "اختر رمزاً لعرض الرسالة هنا";
+        phraseOutputText.dir = "rtl";
+        return;
+      }
+      const translations = {
+        ary: selectedQuickPhrase.dataset.messageAry,
+        en: selectedQuickPhrase.dataset.messageEn,
+        ar: selectedQuickPhrase.dataset.messageAr,
+        fr: selectedQuickPhrase.dataset.messageFr,
+      };
+      phraseOutputText.textContent = translations[outputLanguage.value];
+      phraseOutputText.dir = outputLanguage.value === "ary" || outputLanguage.value === "ar" ? "rtl" : "ltr";
+    }
+
+    document.querySelectorAll(".quick-phrase-button").forEach(button => {
+      button.addEventListener("click", () => {
+        selectedQuickPhrase = button;
+        document.querySelectorAll(".quick-phrase-button").forEach(item => {
+          const selected = item === button;
+          item.classList.toggle("selected", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
+        renderQuickPhrase();
+      });
+    });
+    outputLanguage.addEventListener("change", renderQuickPhrase);
+
+    function stopCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+      }
+      cameraPreview.srcObject = null;
+      cameraPreview.hidden = true;
+      cameraPlaceholder.hidden = false;
+      cameraOverlay.hidden = true;
+      cameraFlip.hidden = true;
+      cameraToggle.innerHTML = '<span class="material-symbols-outlined">videocam</span><span>تشغيل الكاميرا</span>';
+    }
+
+    async function startCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error("Camera API unavailable");
+      }
+      cameraStream = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: { facingMode: cameraFacingMode },
+      });
+      cameraPreview.srcObject = cameraStream;
+      cameraPreview.hidden = false;
+      cameraPlaceholder.hidden = true;
+      cameraOverlay.hidden = false;
+      cameraFlip.hidden = false;
+      cameraToggle.innerHTML = '<span class="material-symbols-outlined">videocam_off</span><span>إيقاف الكاميرا</span>';
+      cameraError.hidden = true;
+    }
+
+    cameraToggle.addEventListener("click", async () => {
+      if (cameraStream) {
+        stopCamera();
+        return;
+      }
+      try {
+        await startCamera();
+      } catch (error) {
+        console.error("Camera preview could not start", error);
+        cameraError.textContent = error.name === "NotAllowedError"
+          ? "لم يتم منح إذن الكاميرا. اسمح بالوصول من إعدادات المتصفح ثم حاول مجدداً."
+          : "تعذّر تشغيل الكاميرا. تحقق من اتصال آمن ومن أذونات الجهاز.";
+        cameraError.hidden = false;
+      }
+    });
+
+    cameraFlip.addEventListener("click", async () => {
+      cameraFacingMode = cameraFacingMode === "user" ? "environment" : "user";
+      stopCamera();
+      try {
+        await startCamera();
+      } catch (error) {
+        console.error("Camera could not be switched", error);
+        cameraError.textContent = "تعذّر تبديل الكاميرا. حاول تشغيلها مجدداً.";
+        cameraError.hidden = false;
+      }
+    });
+
+    document.querySelectorAll("[data-sign-mode]").forEach(button => {
+      button.addEventListener("click", () => {
+        const dictionaryMode = button.dataset.signMode === "dictionary";
+        document.querySelectorAll("[data-sign-mode]").forEach(item => {
+          const active = item === button;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        document.getElementById("cameraInput").hidden = dictionaryMode;
+        document.getElementById("dictionaryInput").hidden = !dictionaryMode;
+        if (dictionaryMode) stopCamera();
+      });
+    });
+
+    document.querySelectorAll(".nav-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const path = item.dataset.path;
+        if (path === "settings") {
+          stopCamera();
+          translatorPage.hidden = true;
+          settingsPage.hidden = false;
+          brandPage.textContent = "الإعدادات";
+        } else if (path === "translate") {
+          translatorPage.hidden = false;
+          settingsPage.hidden = true;
+          brandPage.textContent = "ترجمة الإشارة";
+        } else {
+          showToast("القسم غير متصل بهذه الصفحة التجريبية");
+          return;
+        }
+        document.querySelectorAll(".nav-item").forEach(navItem => {
+          const active = navItem === item;
+          navItem.classList.toggle("active", active);
+          if (active) navItem.setAttribute("aria-current", "page");
+          else navItem.removeAttribute("aria-current");
+        });
+      });
+    });
+    window.addEventListener("pagehide", stopCamera);
+
+    const logoutModal = document.getElementById("logoutModal");
+    document.getElementById("logoutButton").addEventListener("click", () => logoutModal.classList.add("open"));
+    document.getElementById("cancelLogout").addEventListener("click", () => logoutModal.classList.remove("open"));
+    document.getElementById("confirmLogout").addEventListener("click", () => {
+      logoutModal.classList.remove("open");
+      showToast("تم تسجيل الخروج");
+    });
+    logoutModal.addEventListener("click", event => {
+      if (event.target === logoutModal) logoutModal.classList.remove("open");
+    });
+  </script>
+</body>
+</html>

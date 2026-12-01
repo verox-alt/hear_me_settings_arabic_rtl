@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Hear Me",
+    "slug": "hear-me-settings",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "android": {
+      "package": "com.hearme.settings"
+    },
+    "ios": {
+      "bundleIdentifier": "com.hearme.settings"
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "نستخدم الكاميرا لمعاينة الإشارات على جهازك.",
+          "recordAudioAndroid": false
+        }
+      ]
+    ]
+  }
+}
